@@ -1,0 +1,8 @@
+{
+  "project": "Kin Yoga (kinyoga.org) redesign",
+  "style": "dantora-style",
+  "template": "dantora",
+  "target": "next",
+  "sections": ["hero", "why (cursor trail)", "services (Ways to practise)", "about (Founding membership)", "team (Free guides)", "contact (Join Kin)"],
+  "imagery": "public/assets/kin (from kinyoga.org)"
+}
