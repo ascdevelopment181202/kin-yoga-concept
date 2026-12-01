@@ -77,15 +77,24 @@ export const Team = ({ content }: TeamProps) => (
               ))}
             </ul>
           ) : (
-            <a
-              href="https://kinyoga.org/resources"
-              className="flex items-end justify-between text-base leading-body font-light"
-            >
-              Download them free
-              <span className="grid size-14 place-items-center rounded-full border border-white lg:size-16">
-                <ArrowUpRightIcon className="size-[1.1875rem]" />
-              </span>
-            </a>
+            <div className="flex flex-col gap-6">
+              {content.description && (
+                <p className="text-base leading-body font-light opacity-85">
+                  {content.description}
+                </p>
+              )}
+              {content.link && (
+                <Link
+                  href={content.link.href}
+                  className="flex items-end justify-between text-base leading-body font-light"
+                >
+                  {content.link.label}
+                  <span className="grid size-14 place-items-center rounded-full border border-white lg:size-16">
+                    <ArrowUpRightIcon className="size-[1.1875rem]" />
+                  </span>
+                </Link>
+              )}
+            </div>
           )}
         </div>
 
@@ -100,23 +109,29 @@ export const Team = ({ content }: TeamProps) => (
               fill
               sizes="21rem"
               className="object-cover"
+              style={{ objectPosition: member.position }}
             />
-            {/* `gap-2` is load-bearing: cap-height trimming removes the leading
-                that would otherwise separate the two lines, so without it the
-                name and the role collide. */}
-            {/* Inset 32 on all three sides, matching the intro card's own
-                padding — that is what lines the plates up with the social row
-                across the rail. */}
-            {/* `h-16` matches the intro card's 64px social buttons, so the
-                plates and the social row read as one horizontal band across the
-                rail. Content is centred both ways inside that fixed height. */}
-            <figcaption className="absolute inset-x-8 bottom-8 flex h-16 flex-col items-center justify-center gap-3 rounded-panel bg-surface-glass px-5 text-center backdrop-blur-glass">
-              <p className="text-base leading-body font-medium">
+            {content.badge && (
+              <span className="absolute top-6 left-6 rounded-chip bg-surface-glass px-4 py-3 text-xs leading-body font-medium text-accent uppercase backdrop-blur-glass">
+                {content.badge}
+              </span>
+            )}
+            {/* Auto height, not the template's fixed 64px: teacher roles run
+                to two lines ("Yin Yoga, Yoga Nidra & Meditation Teacher").
+                `gap-3` is load-bearing — cap-height trimming removes the
+                leading that would otherwise separate the lines. */}
+            <figcaption className="absolute inset-x-6 bottom-6 flex flex-col gap-3 rounded-panel bg-surface-glass px-5 py-5 backdrop-blur-glass">
+              <p className="text-xl leading-body font-light">
                 {member.name}
               </p>
-              <p className="text-sm leading-body font-light text-foreground-subtle">
+              <p className="text-sm leading-body font-medium text-accent uppercase">
                 {member.role}
               </p>
+              {member.styles && (
+                <p className="text-sm leading-body font-light text-foreground-subtle">
+                  {member.styles.join(" · ")}
+                </p>
+              )}
             </figcaption>
           </figure>
         ))}

@@ -7,6 +7,7 @@ import {
   CONTACT_CONTENT,
   HEADER_CTA,
   HERO_CONTENT,
+  SCHEDULE_CONTENT,
   SERVICE_CARDS,
   SERVICES_INTRO,
   SITE_NAV,
@@ -17,6 +18,7 @@ import {
 import { About } from "./sections/about";
 import { Contact } from "./sections/contact";
 import { Hero } from "./sections/hero";
+import { Schedule } from "./sections/schedule";
 import { Services } from "./sections/services";
 import { Team } from "./sections/team";
 import { WhyDantora } from "./sections/why-dantora";
@@ -52,6 +54,7 @@ export const HomeView = ({ robot = false }: { robot?: boolean }) => {
         <WhyDantora content={WHY_CONTENT} />
         <Services intro={SERVICES_INTRO} cards={SERVICE_CARDS} />
         <About content={ABOUT_CONTENT} />
+        <Schedule content={SCHEDULE_CONTENT} />
         <Team content={TEAM_CONTENT} />
         <Contact content={CONTACT_CONTENT} privacyHref="/privacy-policy" />
       </main>

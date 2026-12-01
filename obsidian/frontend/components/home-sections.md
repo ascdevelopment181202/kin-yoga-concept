@@ -423,3 +423,20 @@ consequences.
 
 [[components/ui]] · [[dna-ink-scene]] · [[design-system]] · [[new-page]] ·
 [[decisions-log]]
+
+
+## `Schedule` — the live class calendar (Kin Yoga)
+
+A white band between the About and Team panels. Header is a 6 | 6 split: eyebrow,
+heading, description and a session legend on the left; two pricing cards on the
+right (brand green, then mint). A lime holiday notice follows; it is the band's
+only lime surface. The calendar is a Monday-first seven-column grid at `lg`, one
+`Inview` week row at a time using `ELEMENT_MOTION`; below `lg` it is one stacked
+card per day (two columns from `md`) with the weekday written into each card.
+
+Day states come from data (`status`): `today` (accent ring + pill), `special`
+(brand-green fill), `closed` (dashed outline). Weekend columns use the deeper
+mint. Session dots by `kind`: morning lime with green ring, evening solid green,
+weekend hollow green ring, event lime on green. All content, including the
+blank cells before the 1st (`leadingBlanks`), is in `SCHEDULE_CONTENT`, so next
+month is a data change only.

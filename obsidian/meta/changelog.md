@@ -8,6 +8,20 @@ updated: 2026-08-10
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-01 — Kin Yoga re-skin
+
+- **Re-skinned for Kin Yoga (kinyoga.org).** Copy, photography, teacher
+  portraits and the lotus mark are all Kin's own; images live in
+  `public/assets/kin/`. The DNA Ink scene no longer renders in the hero or the
+  contact block (Kin's hero photo and a practice photo replace it); the scene
+  code is still in the tree.
+- **New `Schedule` section** (`src/views/home/sections/schedule.tsx`): the
+  month's live class calendar from `SCHEDULE_CONTENT` in `src/data/mocks/home.ts`,
+  placed between About and Team. See [[components/home-sections]].
+- **Team rail now shows Kin's teachers**, with an optional badge, a per-portrait
+  `position` crop and an auto-height caption plate (teacher roles wrap to two
+  lines).
+
 ## 2026-10-06 — owner review (D-033), branch `optimize/pass-2`
 
 - **Team slider swipes on phones.** Cause: the rail had `touch-action: pan-y`
