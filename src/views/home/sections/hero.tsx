@@ -126,11 +126,7 @@ export const Hero = ({ content }: HeroProps) => (
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 hidden bg-gradient-to-r from-surface-section from-25% via-surface-section/75 via-45% to-transparent to-70% lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 hidden h-[35%] bg-gradient-to-t from-surface-section/85 to-transparent lg:block"
+        className="hero-wash pointer-events-none absolute inset-0"
       />
     </div>
 

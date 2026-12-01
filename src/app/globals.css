@@ -22,6 +22,9 @@
   --raw-color-lime-400: #e5ed9b;
   --raw-color-mint-50: #eff4f2;
   --raw-color-mint-100: #e5f1ed;
+  --raw-color-mint-50-alpha-0: rgba(239, 244, 242, 0);
+  --raw-color-mint-50-alpha-75: rgba(239, 244, 242, 0.75);
+  --raw-color-mint-50-alpha-85: rgba(239, 244, 242, 0.85);
   --raw-color-white-alpha-50: rgba(255, 255, 255, 0.5);
   --raw-color-white-alpha-80: rgba(255, 255, 255, 0.8);
   --raw-color-white-alpha-90: rgba(255, 255, 255, 0.9);
@@ -85,6 +88,22 @@
   /* The About/Team panel is a deeper mint than the other sections
      (node 1546:162), which is what separates it from the block it slides over. */
   --surface-section-deep: var(--raw-color-mint-100);
+
+  /* Hero photo wash (Kin): fades the photograph into the mint panel from the
+     left so the headline keeps its contrast, and from the foot so the chips
+     and trust line sit on a calm ground. Plain sRGB stops on purpose; see
+     `.hero-wash` below. */
+  --hero-wash-side: linear-gradient(
+    to right,
+    var(--raw-color-mint-50) 25%,
+    var(--raw-color-mint-50-alpha-75) 45%,
+    var(--raw-color-mint-50-alpha-0) 70%
+  );
+  --hero-wash-foot: linear-gradient(
+    to top,
+    var(--raw-color-mint-50-alpha-85) 0%,
+    var(--raw-color-mint-50-alpha-0) 35%
+  );
 
   /* Eyebrow labels, logo mark, primary actions. */
   --accent: var(--raw-color-brand-500);
@@ -290,6 +309,20 @@ body {
 /* The consent banner is server-rendered (it paints with the page). Hidden before
    paint for a visitor who already chose (`consent-flag.ts`) and on the robot
    form, which has no visitor to ask (D-016). */
+/* Hero photo wash. Written as plain CSS with a classic min-width query rather
+   than `hidden lg:block` + Tailwind gradient utilities, which a visitor's
+   browser was dropping (photo shown with no wash). Both layers are stacked in
+   one background so there is a single element and a single rule. */
+.hero-wash {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .hero-wash {
+    display: block;
+    background-image: var(--hero-wash-foot), var(--hero-wash-side);
+  }
+}
+
 html[data-consent] [data-cookie-banner],
 html:has(meta[name="x-robot-view"]) [data-cookie-banner] {
   display: none;
