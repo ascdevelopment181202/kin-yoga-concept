@@ -30,7 +30,7 @@ import { RobotText as TextEngine } from "@/components/common/robot-text";
 
 import { Spring } from "@/components/common/robot-spring";
 import { RevealOnReady } from "@/components/common/preloader";
-import Image from "next/image";
+import { LazyDnaInk } from "@/components/scene/dna-ink";
 import { Button } from "@/components/ui/button";
 import type { HeroContent } from "@/data/mocks/home";
 import {
@@ -112,26 +112,10 @@ export const Hero = ({ content }: HeroProps) => (
       </Spring>
     </RevealOnReady>
 
-    {/* Kin's own hero photograph (kinyoga.org). Mobile gives it a slice of
-        the viewport; desktop runs it full-bleed behind the copy, with a mint
-        wash from the left so the headline keeps its contrast. */}
-    <div className="pointer-events-none relative -mx-5 h-[42lvh] overflow-hidden rounded-card md:-mx-10 lg:absolute lg:inset-0 lg:mx-0 lg:h-auto lg:rounded-none">
-      <Image
-        src="/assets/kin/hero.jpg"
-        alt="A woman in a low lunge on a yoga mat in a warm, sunlit room"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-[44%_center] lg:object-[60%_center]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 hidden bg-gradient-to-r from-surface-section from-25% via-surface-section/75 via-45% to-transparent to-70% lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 hidden h-[35%] bg-gradient-to-t from-surface-section/85 to-transparent lg:block"
-      />
+    {/* Mobile gives the scene a fixed slice of the viewport; desktop restores
+        the artboard's box (x 361, width 1140 — overhanging and clipped). */}
+    <div className="pointer-events-none -mx-5 h-[40lvh] md:-mx-10 lg:absolute lg:inset-y-0 lg:left-[22.5625rem] lg:mx-0 lg:h-auto lg:w-[71.25rem]">
+      <LazyDnaInk className="block size-full" gatesPreload />
     </div>
 
     <RevealOnReady className="lg:absolute lg:top-[78.625%] lg:right-10 lg:left-[2.5625rem]">
