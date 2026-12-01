@@ -12,8 +12,9 @@ This is a human-curated log — not a mirror of `git log`.
 
 - **Re-skinned for Kin Yoga (kinyoga.org).** Copy, photography, teacher
   portraits and the lotus mark are all Kin's own; images live in
-  `public/assets/kin/`. The DNA Ink scene stays in the hero (owner's choice);
-  the contact block uses a Kin practice photo instead of the second helix.
+  `public/assets/kin/`. The DNA Ink scene no longer renders in the hero or the
+  contact block (Kin's hero photo and a practice photo replace it); the scene
+  code is still in the tree.
 - **New `Schedule` section** (`src/views/home/sections/schedule.tsx`): the
   month's live class calendar from `SCHEDULE_CONTENT` in `src/data/mocks/home.ts`,
   placed between About and Team. See [[components/home-sections]].
