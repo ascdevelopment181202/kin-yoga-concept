@@ -325,20 +325,6 @@ export const TEAM_CONTENT: TeamContent = {
       position: "50% 30%",
       styles: ["Yin", "Restorative", "Vinyasa"],
     },
-    {
-      name: "Mel",
-      role: "Yin Yoga, Yoga Nidra & Meditation Teacher",
-      image: `${TEACHERS}/mel.jpg`,
-      position: "50% 30%",
-      styles: ["Yin", "Yoga Nidra", "Sound Healing"],
-    },
-    {
-      name: "Livy",
-      role: "Yoga Teacher",
-      image: `${TEACHERS}/livy.jpg`,
-      position: "54% 45%",
-      styles: ["Ashtanga", "Vinyasa", "Meditation"],
-    },
   ],
   more: {
     title: "Private Yoga Sessions. Find the right person to support your individual practice.",
